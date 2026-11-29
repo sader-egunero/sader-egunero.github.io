@@ -267,3 +267,15 @@
 				goatcounter.bind_events()
 		})
 })();
+
+// Sader Egunero: descargas. Cuenta como evento de GoatCounter cada clic en un enlace a un PDF o un ZIP
+// (sin cookies ni datos personales). En el panel salen como «descarga/<archivo>».
+;(function() {
+	document.addEventListener('click', function(e) {
+		var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
+		if (!a) return
+		var m = (a.getAttribute('href') || '').match(/([^\/?#]+\.(pdf|zip))(?:[?#]|$)/i)
+		if (!m || !window.goatcounter || !window.goatcounter.count) return
+		try { window.goatcounter.count({path: 'descarga/' + m[1], title: 'Descarga: ' + m[1], event: true}) } catch (_) {}
+	}, true)
+})();
