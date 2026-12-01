@@ -115,7 +115,7 @@ section{padding:96px 0}
 .hero .claim{position:absolute;right:24px;bottom:28px;z-index:2;font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.7;writing-mode:vertical-rl;transform:rotate(180deg)}
 @media (max-width:700px){.hero .claim{display:none}}
 
-/* hero: convocatoria. Se retira sola al pasar la fecha de .h-mani[data-fecha] (clase «pasada» en body) */
+/* hero: bloque destacado (.h-mani). Si lleva data-fecha="AAAA-MM-DD" es una convocatoria: cuenta atrás en #faltan y se retira sola al pasar la fecha (clase «pasada» en body) */
 .hero .h-def{display:none}
 body.pasada .hero .h-mani{display:none}
 body.pasada .hero .h-def{display:block}
@@ -136,7 +136,10 @@ body:not(.pasada) .ribbon{display:none}
 .hero .h-mani .pie h1 span{display:inline}
 .h-mani .pie p.d{margin:0;flex:1 1 380px;font-size:18px;color:#e6e0d6}
 body:not(.pasada) .hero .wrap{padding-top:64px;padding-bottom:36px}
-@media (max-width:700px){.h-mani .fecha .r{display:block}.h-mani .top{gap:28px}.h-mani .cartel{max-width:none}.h-mani .cartel img{transform:none}}
+.hero .h-mani .cifra{font-size:clamp(64px,8.6vw,124px);line-height:.92;margin-bottom:14px}
+.h-mani .foto{flex:1 1 480px;max-width:640px}
+.h-mani .foto img{transform:rotate(1.2deg)}
+@media (max-width:700px){.h-mani .fecha .r{display:block}.h-mani .cifra .r{display:inline}.hero .h-mani .cifra{line-height:1.02}.h-mani .ruta{font-size:20px}.h-mani .top{gap:28px}.h-mani .cartel{max-width:none}.h-mani .cartel img{transform:none}}
 
 /* ---------- noticias ---------- */
 .news-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
@@ -467,24 +470,24 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:4px 0}
 <section class="hero" id="inicio" style="padding:0">
   <div class="bg" role="img" aria-label="El complejo de Sader-Profersa de noche, junto a las viviendas nuevas de la otra orilla"></div>
   <div class="wrap">
-    <div class="h-mani" data-fecha="2026-12-01">
+    <div class="h-mani">
       <div class="top">
         <div class="txt">
           <div class="tags">
             <span class="kicker tag-w">Manifestación</span>
-            <span class="kicker" id="faltan"></span>
+            <span class="kicker">1 de diciembre de 2026</span>
           </div>
-          <p class="fecha">1 dic <span class="r">18:30</span></p>
-          <p class="lema">Sader-Profersa Kanpora! Noiz arte?</p>
-          <p class="ruta">Del Gobierno Vasco (Gran Vía 85) al Ayuntamiento de Bilbao.</p>
-          <p class="conv">«Leihoak ireki nahi ditugu»: queremos abrir las ventanas. Convocan Ekologistak Martxan, FACUA Euskadi y la Federación de Asociaciones Vecinales de Bilbao.</p>
+          <p class="fecha cifra">Más de mil <span class="r">personas</span></p>
+          <p class="lema">Llevaron el Sader-Profersa Kanpora! del Gobierno Vasco al Ayuntamiento</p>
+          <p class="ruta">La manifestación salió de la puerta del Gobierno Vasco y terminó en la del Ayuntamiento: las dos instituciones que permiten la contaminación de Sader y Profersa y no estudian sus efectos en la salud.</p>
+          <p class="conv">El cierre anunciado afecta solo a Profersa. Sader sigue en Zorroza sin fecha de salida. Seguimos pidiendo fecha de cierre, datos públicos y un estudio de salud.</p>
           <div class="ctas">
-            <a class="btn solid" href="noticias/manifestacion-1-diciembre/index.html">Recorrido y cómo venir</a>
-            <a class="btn" href="#agenda">Comparte el cartel</a>
+            <a class="btn solid" href="noticias/balance-manifestacion/index.html">Leer la crónica y ver las fotos</a>
+            <a class="btn" href="#actua">Qué puedes hacer ahora</a>
             <a class="btn" data-wa>Comunidad de WhatsApp</a>
           </div>
         </div>
-        <a class="cartel" href="#agenda"><img src="kit/cartel-1-diciembre.jpg" alt="Cartel de la manifestación del 1 de diciembre" width="960" height="1280"></a>
+        <a class="cartel foto" href="noticias/balance-manifestacion/index.html"><img src="img/noticias/manifestacion-1-diciembre-foto-3.jpg" alt="La pancarta «Sader-Profersa Kanpora! Aire garbia gure auzoetan · Aire limpio en nuestros barrios» abre la manifestación por la Gran Vía de Bilbao" width="1600" height="900"></a>
       </div>
       <div class="pie">
         <h1><span>¿Qué estamos</span> <span class="r">respirando?</span></h1>
@@ -497,7 +500,6 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:4px 0}
     <p class="h1"><span>¿Qué estamos</span> <span class="r">respirando?</span></p>
     <p class="sub">Dentro de Bilbao, a unos 500 metros de tres colegios, funciona una de las mayores plantas de residuos peligrosos del Estado. <strong>Los datos, con su fuente. Y la información que todavía necesitamos conocer.</strong></p>
     <div class="ctas">
-      <a class="btn solid" href="#agenda">1 de diciembre · ¡Manifestación!</a>
       <a class="btn" href="#informe">Lee el informe</a>
       <a class="btn" href="#actua">Actúa ya</a>
       <a class="btn" href="#protegete">Protégete en casa</a>
@@ -1398,7 +1400,7 @@ sups(); setDocs();
 
 /* cabecera de convocatoria: cuenta atrás y retirada al pasar la fecha */
 (function(){
-  const m = document.querySelector('.h-mani'); if (!m) return;
+  const m = document.querySelector('.h-mani[data-fecha]'); if (!m) return;
   const [y, mo, d] = m.dataset.fecha.split('-').map(Number), hoy = new Date();
   const n = Math.round((new Date(y, mo - 1, d) - new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) / 864e5);
   if (n < 0) { document.body.classList.add('pasada'); return; }
